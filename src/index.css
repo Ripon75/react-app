@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Custom scrollbar for webkit */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 20px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(71, 85, 105, 0.5);
+}
+
+/* Glassmorphism sidebar effect (subtle) */
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.dark .glass-sidebar {
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* Active Nav Item styling */
+.nav-item.active {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.dark .nav-item.active {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #60a5fa;
+}
+
+.nav-item:not(.active):hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.dark .nav-item:not(.active):hover {
+  background-color: rgba(51, 65, 85, 0.5);
+  color: #f3f4f6;
+}
+
+/* Active Submenu Item styling */
+.submenu-item.active {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.dark .submenu-item.active {
+  color: #60a5fa;
+}
+
+/* Modal Animations */
+.modal-content {
+  transition: transform 0.3s ease-out;
+}
+
+.modal-show .modal-content {
+  transform: scale(1);
+}
+
+/* Sidebar Collapsed State */
+#sidebar.collapsed {
+  width: 5rem;
+  /* w-20 equivalent */
+}
+
+#sidebar.collapsed .hidden-on-collapse {
+  display: none !important;
+}
+
+#sidebar.collapsed .logo-container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#sidebar.collapsed .logo-container i {
+  margin-right: 0;
+}
+
+#sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#sidebar.collapsed .nav-item .item-icon {
+  margin-right: 0;
+  font-size: 1.5rem;
+}
+
+#sidebar.collapsed .section-title p {
+  display: none;
+}
+
+#sidebar.collapsed .section-title .collapse-dots {
+  display: block;
+}
+
+#sidebar.collapsed .user-profile {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+#sidebar.collapsed .user-avatar {
+  margin-left: 0;
+}
+
+/* Sidebar Submenus */
+.nav-submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+.nav-submenu.expanded {
+  max-height: 250px;
+}
+
+.nav-item.open .arrow-icon {
+  transform: rotate(180deg);
+}
+
+#sidebar.collapsed .nav-submenu {
+  display: none !important;
+}
