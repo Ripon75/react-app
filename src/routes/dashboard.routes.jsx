@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router-dom';
 
+import ProtectedRoute from '../components/ProtectedRoute.jsx';
 import Home from '../pages/Home.jsx';
 import DashboardPage from '../pages/dashboard/DashboardPage.jsx';
 import CategoriesPage from '../pages/dashboard/CategoriesPage.jsx';
@@ -14,51 +15,56 @@ import SettingsPage from '../pages/dashboard/SettingsPage.jsx';
 
 export const dashboardRoute = {
     path: '/',
-    Component: Home,
+    Component: ProtectedRoute,
     children: [
         {
-            index: true,
-            element: <Navigate to="/dashboard" replace />,
-        },
-        {
-            path: 'dashboard',
-            Component: DashboardPage,
-        },
-        {
-            path: 'categories',
-            Component: CategoriesPage,
-        },
-        {
-            path: 'brands',
-            Component: BrandsPage,
-        },
-        {
-            path: 'products',
-            Component: ProductsPage,
-        },
-        {
-            path: 'orders',
-            Component: OrdersPage,
-        },
-        {
-            path: 'orders/pending',
-            Component: PendingOrdersPage,
-        },
-        {
-            path: 'invoices',
-            Component: InvoicesPage,
-        },
-        {
-            path: 'customers',
-            Component: CustomersPage,
-        },
-        {
-            path: 'reviews',
-            Component: ReviewsPage,
-        },
-        {
-            path: 'settings',
-            Component: SettingsPage,
+            Component: Home,
+            children: [
+                {
+                    index: true,
+                    element: <Navigate to="/dashboard" replace />,
+                },
+                {
+                    path: 'dashboard',
+                    Component: DashboardPage,
+                },
+                {
+                    path: 'categories',
+                    Component: CategoriesPage,
+                },
+                {
+                    path: 'brands',
+                    Component: BrandsPage,
+                },
+                {
+                    path: 'products',
+                    Component: ProductsPage,
+                },
+                {
+                    path: 'orders',
+                    Component: OrdersPage,
+                },
+                {
+                    path: 'orders/pending',
+                    Component: PendingOrdersPage,
+                },
+                {
+                    path: 'invoices',
+                    Component: InvoicesPage,
+                },
+                {
+                    path: 'customers',
+                    Component: CustomersPage,
+                },
+                {
+                    path: 'reviews',
+                    Component: ReviewsPage,
+                },
+                {
+                    path: 'settings',
+                    Component: SettingsPage,
+                },
+            ],
         },
     ],
 };

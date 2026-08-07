@@ -1,12 +1,21 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Hexagon, SignOut } from '@phosphor-icons/react';
+import { useAuth } from '../../context/AuthContext';
 import { menus } from './menu';
 import Section from './Section';
 import MenuItem from './MenuItem';
 import SubMenu from './SubMenu';
 
 const Sidebar = ({ isCollapsed, onExpand, onNavigate, className = '' }) => {
+    const navigate = useNavigate();
+    const { logout } = useAuth();
     const [openMenu, setOpenMenu] = useState(null);
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login', { replace: true });
+    };
 
     const toggleMenu = (title) => {
         setOpenMenu((current) => (current === title ? null : title));
@@ -47,14 +56,15 @@ const Sidebar = ({ isCollapsed, onExpand, onNavigate, className = '' }) => {
                     return <MenuItem key={menu.path} menu={menu} onNavigate={onNavigate} />;
                 })}
 
-                <a
-                    href="/login"
-                    className="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover-group text-red-500 hover:text-red-700 dark:hover:text-red-400"
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="nav-item w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover-group text-red-500 hover:text-red-700 dark:hover:text-red-400"
                     title="Logout"
                 >
                     <SignOut size={20} className="mr-3 shrink-0 item-icon text-red-500" />
                     <span className="sidebar-text whitespace-nowrap hidden-on-collapse">Logout</span>
-                </a>
+                </button>
             </nav>
 
             <div className="p-4 border-t border-gray-200 dark:border-dark-700 overflow-hidden user-profile shrink-0"></div>

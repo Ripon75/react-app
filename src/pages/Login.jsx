@@ -1,11 +1,45 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import InputField from '../components/InputField';
+import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
+    const navigate = useNavigate();
+    const { login } = useAuth();
+
+    const [phoneNumber, setPhoneNumber] = useState('');
+    const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const toggleTheme = () => {
+        const html = document.documentElement;
+        html.classList.toggle('dark');
+        localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        setError('');
+        setIsSubmitting(true);
+
+        try {
+            await login(phoneNumber.trim(), password);
+            navigate('/dashboard', { replace: true });
+        } catch (err) {
+            setError(err.message || 'Login failed. Please try again.');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
     return (
         <div className="bg-gray-50 text-gray-900 dark:bg-dark-900 dark:text-gray-100 font-sans antialiased min-h-screen flex items-center justify-center p-4 transition-colors duration-300">
             <button
                 id="theme-toggle"
                 type="button"
+                onClick={toggleTheme}
                 className="absolute top-4 right-4 p-2 text-gray-500 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400 rounded-full hover:bg-gray-200 dark:hover:bg-dark-700 transition-colors focus:outline-none"
             >
                 <i className="ph ph-moon text-2xl hidden dark:block"></i>
@@ -25,21 +59,31 @@ const Login = () => {
                     <p className="text-sm text-gray-500 dark:text-gray-400">Please enter your credentials to log in.</p>
                 </div>
 
-                <form action="/" method="get" className="space-y-6">
+                {error && (
+                    <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-300">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5" htmlFor="email">
-                            Email Address
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5" htmlFor="phone_number">
+                            Phone Number
                         </label>
                         <div className="relative">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <i className="ph ph-envelope-simple text-gray-400 text-lg"></i>
+                                <i className="ph ph-phone text-gray-400 text-lg"></i>
                             </div>
                             <InputField
-                                type="email"
-                                id="email"
+                                type="tel"
+                                id="phone_number"
+                                name="phone_number"
                                 required
-                                placeholder="admin@nexus.com"
-                                defaultValue="admin@nexus.com"
+                                autoComplete="tel"
+                                placeholder="01700000017"
+                                value={phoneNumber}
+                                onChange={(event) => setPhoneNumber(event.target.value)}
+                                className="pl-10"
                             />
                         </div>
                     </div>
@@ -53,89 +97,38 @@ const Login = () => {
                                 <i className="ph ph-lock-key text-gray-400 text-lg"></i>
                             </div>
                             <InputField
-                                type="password"
+                                type={showPassword ? 'text' : 'password'}
                                 id="password"
+                                name="password"
                                 required
+                                autoComplete="current-password"
                                 placeholder="••••••••"
-                                defaultValue="password123"
+                                value={password}
+                                onChange={(event) => setPassword(event.target.value)}
+                                className="pl-10 pr-10"
                             />
                             <button
                                 type="button"
+                                onClick={() => setShowPassword((current) => !current)}
                                 className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none"
                                 tabIndex={-1}
+                                aria-label={showPassword ? 'Hide password' : 'Show password'}
                             >
-                                <i className="ph ph-eye text-lg"></i>
+                                <i className={`ph ${showPassword ? 'ph-eye-slash' : 'ph-eye'} text-lg`}></i>
                             </button>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center">
-                            <InputField
-                                type="checkbox"
-                                id="remember-me"
-                                name="remember-me"
-                                className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 bg-gray-50 dark:bg-dark-900 dark:border-dark-600 cursor-pointer"
-                                defaultChecked
-                            />
-                            <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-600 dark:text-gray-400 cursor-pointer">
-                                Remember me
-                            </label>
-                        </div>
-
-                        <div className="text-sm">
-                            <a href="#" className="font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 transition-colors">
-                                Forgot password?
-                            </a>
                         </div>
                     </div>
 
                     <div>
                         <button
                             type="submit"
-                            className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-dark-900 transition-colors"
+                            disabled={isSubmitting}
+                            className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-dark-900 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                         >
-                            Sign in to Account
-                        </button>
-                    </div>
-
-                    <div className="mt-6">
-                        <div className="relative">
-                            <div className="absolute inset-0 flex items-center">
-                                <div className="w-full border-t border-gray-200 dark:border-dark-700"></div>
-                            </div>
-                            <div className="relative flex justify-center text-sm">
-                                <span className="px-2 bg-white dark:bg-dark-800 text-gray-500 dark:text-gray-400">
-                                    Or continue with
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="flex justify-center space-x-4 mt-6">
-                        <button
-                            type="button"
-                            className="w-full inline-flex justify-center py-2.5 px-4 border border-gray-300 dark:border-dark-600 rounded-lg shadow-sm bg-white dark:bg-dark-800 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-dark-700 focus:outline-none transition-colors"
-                        >
-                            <i className="ph ph-google-logo text-xl text-red-500 mr-2"></i>
-                            Google
-                        </button>
-                        <button
-                            type="button"
-                            className="w-full inline-flex justify-center py-2.5 px-4 border border-gray-300 dark:border-dark-600 rounded-lg shadow-sm bg-white dark:bg-dark-800 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-dark-700 focus:outline-none transition-colors"
-                        >
-                            <i className="ph ph-github-logo text-xl mr-2"></i>
-                            GitHub
+                            {isSubmitting ? 'Signing in...' : 'Sign in to Account'}
                         </button>
                     </div>
                 </form>
-
-                <p className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
-                    Don&apos;t have an account?{' '}
-                    <a href="#" className="font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 transition-colors">
-                        Sign up for free
-                    </a>
-                </p>
             </div>
         </div>
     );
