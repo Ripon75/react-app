@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Hexagon, SignOut } from '@phosphor-icons/react';
 import { menus } from './menu';
 import Section from './Section';
 import MenuItem from './MenuItem';
@@ -17,7 +18,7 @@ const Sidebar = ({ isCollapsed, onExpand, onNavigate, className = '' }) => {
             className={`w-64 shrink-0 bg-white dark:bg-dark-800 border-r border-gray-200 dark:border-dark-700 h-full flex flex-col transition-[width] duration-300 absolute md:relative z-30 -translate-x-full md:translate-x-0 glass-sidebar group${isCollapsed ? ' collapsed' : ''} ${className}`}
         >
             <div className="h-16 flex items-center justify-center sm:justify-start px-6 border-b border-gray-200 dark:border-dark-700 logo-container overflow-hidden shrink-0">
-                <i className="ph ph-hexagon-fill text-primary-600 text-3xl shrink-0"></i>
+                <Hexagon size={32} weight="fill" className="text-primary-600 shrink-0" />
                 <span className="ml-2 text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-primary-600 to-indigo-500 sidebar-text whitespace-nowrap hidden-on-collapse">
                     NexusAdmin
                 </span>
@@ -51,7 +52,7 @@ const Sidebar = ({ isCollapsed, onExpand, onNavigate, className = '' }) => {
                     className="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover-group text-red-500 hover:text-red-700 dark:hover:text-red-400"
                     title="Logout"
                 >
-                    <i className="ph ph-sign-out text-xl mr-3 shrink-0 group-hover:scale-110 transition-transform item-icon text-red-500"></i>
+                    <SignOut size={20} className="mr-3 shrink-0 item-icon text-red-500" />
                     <span className="sidebar-text whitespace-nowrap hidden-on-collapse">Logout</span>
                 </a>
             </nav>

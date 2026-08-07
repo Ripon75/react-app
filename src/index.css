@@ -120,10 +120,6 @@
   display: none;
 }
 
-#sidebar.collapsed .section-title .collapse-dots {
-  display: block;
-}
-
 #sidebar.collapsed .user-profile {
   display: flex;
   justify-content: center;

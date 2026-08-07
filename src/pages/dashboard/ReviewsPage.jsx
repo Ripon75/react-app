@@ -22,7 +22,7 @@ const ReviewsPage = () => (
                                             <td className="px-6 py-4 text-gray-500 dark:text-gray-300">Alex Johnson</td>
                                             <td className="px-6 py-4">
                                                 <div className="flex text-amber-400">
-                                                    <i className="ph ph-star-fill"></i><i className="ph ph-star-fill"></i><i className="ph ph-star-fill"></i><i className="ph ph-star-fill"></i><i className="ph ph-star-fill"></i>
+                                                    <i className="ph-fill ph-star"></i><i className="ph-fill ph-star"></i><i className="ph-fill ph-star"></i><i className="ph-fill ph-star"></i><i className="ph-fill ph-star"></i>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4 text-gray-500 dark:text-gray-400 max-w-xs truncate">"Excellent phone, the camera is amazing!"</td>
@@ -36,7 +36,7 @@ const ReviewsPage = () => (
                                             <td className="px-6 py-4 text-gray-500 dark:text-gray-300">Michael Brown</td>
                                             <td className="px-6 py-4">
                                                 <div className="flex text-amber-400">
-                                                    <i className="ph ph-star-fill"></i><i className="ph ph-star-fill"></i><i className="ph ph-star-fill"></i><i className="ph ph-star-fill"></i><i className="ph ph-star text-gray-300 dark:text-gray-600"></i>
+                                                    <i className="ph-fill ph-star"></i><i className="ph-fill ph-star"></i><i className="ph-fill ph-star"></i><i className="ph-fill ph-star"></i><i className="ph ph-star text-gray-300 dark:text-gray-600"></i>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4 text-gray-500 dark:text-gray-400 max-w-xs truncate">"Great device but battery life could be better."</td>
